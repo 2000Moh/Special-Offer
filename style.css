@@ -1,0 +1,1465 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Cairo', Arial, sans-serif;
+}
+
+body {
+	background: #f7f9f7;
+	color: #183c2b;
+	padding-bottom: 95px;
+}
+
+.header {
+	background: linear-gradient(135deg, #124b32, #218354);
+	color: white;
+	padding: 30px 22px 35px;
+	border-radius: 0 0 28px 28px;
+	box-shadow: 0 5px 18px #124b3220;
+}
+
+.header h1 {
+	font-size: 34px;
+	font-weight: 800;
+	margin-bottom: 5px;
+}
+
+.header p {
+	font-size: 14px;
+	opacity: .9;
+}
+
+main {
+	max-width: 650px;
+	margin: auto;
+	padding: 20px 17px;
+}
+
+.search-section {
+	margin-bottom: 20px;
+}
+
+.search-section input {
+	width: 100%;
+	background: white;
+	padding: 15px 18px;
+	border: 1px solid #e4ebe5;
+	border-radius: 15px;
+	font-size: 14px;
+	outline: none;
+	box-shadow: 0 3px 12px #00000006;
+}
+
+.search-section input:focus {
+	border-color: #218354;
+}
+
+.location-section {
+	background: #e7f3e9;
+	padding: 21px;
+	margin: 20px 0 27px;
+	border-radius: 19px;
+	border: 1px solid #d7eadb;
+}
+
+.location-section h2 {
+	font-size: 19px;
+	margin-bottom: 7px;
+}
+
+.location-section p {
+	color: #64786a;
+	font-size: 13px;
+	margin-bottom: 15px;
+}
+
+button {
+	background: #176b45;
+	color: white;
+	border: none;
+	padding: 11px 22px;
+	border-radius: 11px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+button:hover {
+	background: #105537;
+}
+
+.stores-section h2,
+.offers-section h2 {
+	font-size: 20px;
+	margin-bottom: 16px;
+	font-weight: 800;
+}
+
+.stores-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 13px;
+}
+
+.store-card {
+	background: white;
+	padding: 23px 10px;
+	text-align: center;
+	border-radius: 17px;
+	font-size: 30px;
+	border: 1px solid #edf0ed;
+	box-shadow: 0 4px 13px #00000007;
+	transition: .2s;
+	cursor: pointer;
+}
+
+.store-card:hover {
+	transform: translateY(-3px);
+	border-color: #218354;
+}
+
+.store-card h3 {
+	font-size: 16px;
+	margin-top: 9px;
+	color: #244b35;
+}
+
+.offers-section {
+	background: white;
+	padding: 21px;
+	margin-top: 27px;
+	border-radius: 19px;
+	border: 1px solid #edf0ed;
+	box-shadow: 0 4px 15px #00000006;
+}
+
+.offers-section p {
+	color: #78857b;
+	font-size: 14px;
+	line-height: 1.9;
+}
+
+#offersList {
+	margin-top: 15px;
+	background: #f5f8f5;
+	padding: 15px;
+	border-radius: 12px;
+}
+
+.bottom-nav {
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	width: 100%;
+	background: white;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	padding: 14px 3px;
+	box-shadow: 0 -4px 18px #0000000c;
+	font-size: 11px;
+	color: #52675a;
+	z-index: 100;
+}
+
+@media (max-width: 380px) {
+	.bottom-nav {
+		font-size: 9px;
+	}
+
+	main {
+		padding: 16px 12px;
+	}
+}
+
+/* تصميم بطاقات العروض */
+#storeOffers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.offer-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding:12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.offer-image {
+    width: 100%;
+    height: 95px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.offer-card h3 {
+    margin: 8px 0;
+}
+
+.offer-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.offer-price {
+    color: #16a34a;
+    font-size: 21px;
+}
+
+.offer-card span {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    #storeOffers {
+        grid-template-columns: 1fr;
+    }
+}
+.offer-image {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    #storeOffers {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* تصميم بطاقات الفروع */
+#storeBranches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+.branch-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.branch-card h3 {
+    color: #222;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.branch-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.branch-card a {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.branch-card a:hover {
+    background: #15803d;
+}
+
+@media (max-width: 600px) {
+    #storeBranches {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* تصميم بطاقات الفروع */
+
+/* تصميم بطاقات الفروع */
+#storeBranches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.branch-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.branch-card h3 {
+    color: #222;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.branch-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.branch-card a {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.branch-card a:hover {
+    background: #15803d;
+}
+
+@media (max-width: 600px) {
+    #storeBranches {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* تصميم بطاقات الفروع */
+#storeBranches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.branch-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.branch-card h3 {
+    color: #222;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.branch-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.branch-card a {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.branch-card a:hover {
+    background: #15803d;
+}
+
+@media (max-width: 600px) {
+    #storeBranches {
+        grid-template-columns: 1fr;
+    }
+}
+/* تصميم قسم أقرب فرع */
+#storeNearestBranch {
+    background: #f5f8ff;
+    border: 1px solid #dce6f5;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0 25px;
+    text-align: right;
+}
+
+#storeNearestBranch h3 {
+    color: #174ea6;
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+#storeNearestBranch p {
+    color: #444;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+/* زر الاتجاه إلى الفرع */
+#storeNearestBranch button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    margin-top: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#storeNearestBranch button:hover {
+    background: #0d4778;
+}
+/* تصميم بطاقات فروع بنده */
+#allPandaBranches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 15px 0 25px;
+}
+
+.panda-branch-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: right;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.panda-branch-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.panda-branch-card h3 {
+    color: #174ea6;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.panda-branch-card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.panda-branch-card button {
+    width: 100%;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    margin-top: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.panda-branch-card button:hover {
+    background: #0d4778;
+}
+/* تصغير صور صفحة المفضلة فقط */
+#favoriteOffersList .offer-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    margin: 8px auto;
+}
+.offer-saving {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 15px;
+    background: #dcfce7;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 5px;
+}
+.offer-discount {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin: 5px;
+}
+.offer-expiry {
+    color: #64748b;
+    font-size: 13px;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 5px;
+}
+/* Special Offer Page */
+
+#specialOfferPage {
+    padding: 15px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+#specialOfferPage .store-header {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#specialOfferPage .store-header h1 {
+    color: #0d4778;
+    font-size: 25px;
+}
+
+#specialOfferPage .store-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#specialOfferPage input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+#specialOfferResults {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+/* Special Offer Product Cards */
+
+.special-product-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.special-product-card h3 {
+    color: #0d4778;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.cheapest-price {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.saving {
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 7px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.special-product-card h4 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.special-branch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 5px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.special-branch-row:first-of-type {
+    background: #f0fdf4;
+    border-radius: 7px;
+}
+
+.special-branch-row strong {
+    color: #0d4778;
+}
+
+/* إجبار حاوية الفروع على عرض البطاقات بجانب بعضها */
+#storeBranches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* بطاقات الفروع */
+#storeBranches .panda-branch-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+#storeBranches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#storeBranches .panda-branch-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+/* Special Offer - Product Cards */
+
+.special-product-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px;
+    margin: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.special-product-card h3 {
+    color: #0d4778;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.cheapest-price {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.special-product-subtitle {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.special-product-branches {
+    text-align: right;
+}
+
+.special-branch-row {
+    padding: 11px 7px;
+    font-size: 12px;
+}
+
+.special-branch-row.cheapest-branch {
+    background: #f0fdf4;
+    border-radius: 8px;
+    color: #15803d;
+}
+
+#specialOfferResults {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 450px) {
+    #specialOfferResults {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* تصميم بطاقات عروض Special Offer */
+
+.offer-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.offer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+}
+
+.offer-image-container {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.offer-card .offer-image {
+    max-width: 95%;
+    max-height: 140px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.offer-card .offer-discount {
+    display: inline-block;
+    background: #fff0f0;
+    color: #d62828;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.offer-card .offer-name {
+    font-size: 16px;
+    color: #222;
+    margin: 8px 0;
+    line-height: 1.6;
+    min-height: 26px;
+}
+
+.offer-card .offer-old-price {
+    color: #999;
+    font-size: 13px;
+    margin: 7px 0;
+    text-decoration: line-through;
+}
+
+.offer-card .offer-price {
+    color: #16834a;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.offer-card .offer-saving {
+    color: #16834a;
+    background: #edf8f1;
+    padding: 7px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.offer-card .offer-expiry {
+    color: #777;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.offer-card button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    background: #16834a;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.offer-card button:hover {
+    background: #116638;
+}
+
+/* تصميم صفحة اختيار المتاجر - Special Offer */
+
+#specialOfferStores {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#specialOfferStores h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #173d32;
+}
+
+#specialOfferStores .special-store-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 280px;
+    min-height: 120px;
+    margin: 12px;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#specialOfferStores .special-store-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.10);
+    border-color: #16834a;
+}
+
+#specialOfferStores .special-store-card h3 {
+    font-size: 22px;
+    color: #16834a;
+    margin: 5px 0 12px;
+}
+
+#specialOfferStores .special-store-card p {
+    font-size: 15px;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #specialOfferStores .special-store-card {
+        width: 100%;
+        max-width: 320px;
+        margin: 10px auto;
+    }
+}
+
+/* تنظيم بطاقات فروع Special Offer */
+
+#specialOfferBranchList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#specialOfferBranchList .panda-branch-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: right;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#specialOfferBranchList .panda-branch-card:hover {
+    transform: translateY(-3px);
+    border-color: #16834a;
+}
+
+#specialOfferBranchList .panda-branch-card h3 {
+    color: #16834a;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+#specialOfferBranchList .panda-branch-card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   SPECIAL OFFER - MOBILE HOME DESIGN
+   المرحلة الأولى: الصفحة الرئيسية
+===================================== */
+
+:root {
+    --primary: #124b32;
+    --green: #218354;
+    --light-green: #e7f3e9;
+    --background: #f7f9f7;
+    --text: #183c2b;
+    --muted: #78857b;
+}
+
+/* خلفية الصفحة */
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* رأس الصفحة */
+
+.header {
+    background: linear-gradient(135deg, #103d2b, #218354);
+    padding: 30px 22px;
+    border-radius: 0 0 25px 25px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.header p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* محتوى الصفحة */
+
+main {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 20px 16px;
+}
+
+/* مربع البحث */
+
+.search-section input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid #e3ebe5;
+    background: white;
+    font-size: 14px;
+}
+
+/* قسم الموقع */
+
+.location-section {
+    background: var(--light-green);
+    border: 1px solid #d7eadb;
+    border-radius: 17px;
+}
+
+/* عنوان المتاجر والعروض */
+
+.stores-section h2,
+.offers-section h2 {
+    color: var(--primary);
+    font-size: 19px;
+}
+
+/* بطاقات المتاجر */
+
+.stores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.store-card {
+    border-radius: 16px;
+    padding: 20px 10px;
+    background: white;
+    border: 1px solid #e8eee9;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+/* قسم أحدث العروض */
+
+.offers-section {
+    border-radius: 18px;
+    padding: 17px;
+}
+
+/* شريط التنقل السفلي */
+
+.bottom-nav {
+    padding: 12px 3px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 17px 17px 0 0;
+    box-shadow: 0 -3px 18px #00000010;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.bottom-nav span {
+    cursor: pointer;
+    padding: 5px;
+    font-weight: 600;
+}
+
+/* تحسين الشاشات الصغيرة */
+
+@media (max-width: 450px) {
+
+    .header {
+        padding: 25px 18px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 17px 13px;
+    }
+
+    .store-card {
+        padding: 19px 8px;
+    }
+
+    .bottom-nav {
+        font-size: 10px;
+    }
+
+}
+
+/* =====================================
+   SPECIAL OFFER - NEW BRAND IDENTITY
+   Black / White / Gold
+===================================== */
+
+:root {
+    --primary: #171717;
+    --green: #D6A83E;
+    --light-green: #FFF8E8;
+    --background: #F7F7F7;
+    --text: #222222;
+    --muted: #777777;
+    --gold: #D6A83E;
+}
+
+/* خلفية التطبيق */
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* رأس الصفحة */
+
+.header {
+    background: linear-gradient(135deg, #111111, #292929);
+    color: white;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 5px 20px #00000015;
+}
+
+.header h1 {
+    color: white;
+    letter-spacing: .3px;
+}
+
+.header p {
+    color: #dddddd;
+}
+
+/* العناوين */
+
+.stores-section h2,
+.offers-section h2 {
+    color: #171717;
+}
+
+/* البحث */
+
+.search-section input,
+#specialOfferPage input {
+    border: 1px solid #e1e1e1;
+    border-radius: 13px;
+    background: white;
+}
+
+.search-section input:focus,
+#specialOfferPage input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #D6A83E20;
+}
+
+/* قسم الموقع */
+
+.location-section {
+    background: #ffffff;
+    border: 1px solid #e8dfc9;
+}
+
+.location-section h2 {
+    color: #171717;
+}
+
+.location-section p {
+    color: #777777;
+}
+
+/* الأزرار */
+
+button {
+    background: #171717;
+    color: white;
+    border-radius: 10px;
+    transition: .2s ease;
+}
+
+button:hover {
+    background: #D6A83E;
+    color: #171717;
+}
+
+/* بطاقات المتاجر */
+
+.store-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 4px 14px #00000008;
+}
+
+.store-card:hover {
+    border-color: var(--gold);
+}
+
+.store-card h3 {
+    color: #171717;
+}
+
+/* بطاقات العروض */
+
+.offer-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.offer-card:hover {
+    border-color: #D6A83E;
+}
+
+.offer-card .offer-price {
+    color: #171717;
+}
+
+.offer-card .offer-discount {
+    background: #FFF2CF;
+    color: #946B12;
+}
+
+.offer-card .offer-saving {
+    background: #FFF8E8;
+    color: #946B12;
+}
+
+/* بطاقات مقارنة الأسعار */
+
+.special-product-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.special-product-card h3 {
+    color: #171717;
+}
+
+.cheapest-price {
+    background: #FFF8E8;
+    color: #946B12;
+}
+
+/* بطاقات الفروع */
+
+.branch-card,
+.panda-branch-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 15px;
+}
+
+.panda-branch-card h3 {
+    color: #171717;
+}
+
+.branch-card a {
+    background: #171717;
+}
+
+.branch-card a:hover {
+    background: #D6A83E;
+    color: #171717;
+}
+
+/* أقرب فرع */
+
+#storeNearestBranch {
+    background: white;
+    border: 1px solid #e8dfc9;
+}
+
+#storeNearestBranch h3 {
+    color: #171717;
+}
+
+#storeNearestBranch button,
+.panda-branch-card button {
+    background: #171717;
+}
+
+#storeNearestBranch button:hover,
+.panda-branch-card button:hover {
+    background: #D6A83E;
+    color: #171717;
+}
+
+/* اختيار المتاجر */
+
+#specialOfferStores h2 {
+    color: #171717;
+}
+
+#specialOfferStores .special-store-card {
+    border-radius: 16px;
+}
+
+#specialOfferStores .special-store-card:hover {
+    border-color: var(--gold);
+}
+
+#specialOfferStores .special-store-card h3 {
+    color: #946B12;
+}
+
+/* شريط التنقل السفلي */
+
+.bottom-nav {
+    background: #ffffff;
+    border-top: 1px solid #eeeeee;
+    color: #555555;
+}
+
+.bottom-nav span {
+    transition: .2s ease;
+}
+
+/* صفحة Special Offer */
+
+#specialOfferPage {
+    background: #F7F7F7;
+}
+
+#specialOfferPage .store-header h1 {
+    color: #171717;
+}
+
+/* تحسين التفاعل */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+/* SPECIAL OFFER - PREMIUM STORE CARDS */
+
+.store-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    padding: 23px 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    transition: all 0.25s ease;
+}
+
+.store-card:hover {
+    transform: translateY(-4px);
+    border-color: #D6A83E;
+    box-shadow: 0 7px 20px rgba(214,168,62,0.15);
+}
+
+.store-card h3 {
+    color: #171717;
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+/* SPECIAL OFFER - PREMIUM OFFER CARDS */
+
+.offer-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: .25s ease;
+}
+
+.offer-card:hover {
+    border-color: #D6A83E;
+    transform: translateY(-3px);
+}
+
+.offer-card .offer-name {
+    color: #171717;
+    font-weight: 800;
+}
+
+.offer-card .offer-price {
+    color: #171717;
+    font-weight: 800;
+}
+
+.offer-card .offer-discount {
+    background: #FFF3D6;
+    color: #946B12;
+    font-weight: 800;
+}
+
+.offer-card .offer-saving {
+    background: #FFF8E8;
+    color: #946B12;
+    font-weight: 700;
+}
+
+.offer-card button {
+    background: #171717;
+    color: white;
+    border-radius: 11px;
+}
+
+.offer-card button:hover {
+    background: #D6A83E;
+    color: #171717;
+}
+/* SPECIAL OFFER - PREMIUM BRANCH CARDS */
+
+.panda-branch-card,
+.branch-card {
+    background: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 17px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    transition: .25s ease;
+}
+
+.panda-branch-card:hover,
+.branch-card:hover {
+    border-color: #D6A83E;
+    transform: translateY(-3px);
+}
+
+.panda-branch-card h3,
+.branch-card h3 {
+    color: #171717;
+    font-weight: 800;
+}
+
+.panda-branch-card button,
+.branch-card a {
+    background: #171717;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.panda-branch-card button:hover,
+.branch-card a:hover {
+    background: #D6A83E;
+    color: #171717;
+}
+/* SPECIAL OFFER - PREMIUM BOTTOM NAV */
+
+.bottom-nav {
+    background: #ffffff;
+    border-top: 1px solid #eeeeee;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.07);
+    border-radius: 18px 18px 0 0;
+    padding: 13px 5px;
+    z-index: 1000;
+}
+
+.bottom-nav span {
+    color: #333333;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.bottom-nav span:hover {
+    color: #D6A83E;
+}
+
+/* SPECIAL OFFER BRAND LOGO */
+
+.brand-logo {
+    display: block;
+    width: 175px;
+    max-width: 75%;
+    height: auto;
+    margin: 0 auto 15px;
+    border-radius: 15px;
+    object-fit: contain;
+}
+.header {
+    text-align: center;
+    padding: 35px 20px;
+    background: #111111;
+    color: #ffffff;
+    border-radius: 0 0 20px 20px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #cccccc;
+    margin: 0;
+}
+.store-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    padding: 22px 15px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.store-card h3 {
+    font-size: 16px;
+    color: #222222;
+    margin-top: 12px;
+}
+
+.store-card:hover {
+    transform: translateY(-4px);
+    border-color: #f5c518;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}

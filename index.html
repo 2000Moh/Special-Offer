@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>الحفر | عروض حفر الباطن</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+	
+<header class="header">
+
+    <h1>Special Offer ✨</h1>
+
+    <p>عروض ومتاجر حفر الباطن في مكان واحد</p>
+
+</header>
+
+
+	<main>
+
+		<section class="search-section">
+			<input
+				type="text"
+				id="searchInput"
+				placeholder="ابحث عن متجر أو منتج..."
+			>
+		</section>
+
+		<section class="location-section">
+			<h2>📍 أقرب فرع لي</h2>
+			<p>اكتشف الفروع الأقرب إلى موقعك</p>
+			<button id="locationBtn">تحديد موقعي</button>
+		</section>
+
+		<section class="stores-section">
+			<h2>المتاجر المتوفرة</h2>
+
+			<div class="stores-grid" id="storesList">
+
+				<div class="store-card">🛒<h3>بنده</h3></div>
+				<div class="store-card">🏪<h3>العثيم</h3></div>
+				<div class="store-card">🛍️<h3>لولو</h3></div>
+				<div class="store-card">🥬<h3>المزرعة</h3></div>
+				<div class="store-card">🏬<h3>رامز</h3></div>
+				<div class="store-card">＋<h3>متاجر أخرى</h3></div>
+
+			</div>
+		</section>
+
+		<section class="offers-section">
+            <h2>📍 أقرب فرع إليك</h2>
+
+<div id="nearestBranch">
+    <p>اضغط على تحديد موقعي لمعرفة أقرب فرع إليك.</p>
+</div>
+			<h2>🔥 أحدث العروض</h2>
+			<p>اكتشف العروض والتخفيضات من متاجرك المفضلة.</p>
+			<div id="offersList">
+				<p>قريبًا ستظهر أحدث العروض هنا.</p>
+			</div>
+		</section>
+
+	</main>
+<section id="specialOfferPage" style="display: none;">
+
+    <button id="backFromSpecialOffer">← العودة للرئيسية</button>
+
+    <div class="store-header">
+        <h1>⭐ Special Offer</h1>
+        <p>كل العروض والخصومات في مكان واحد</p>
+    </div>
+
+    <!-- قائمة المتاجر -->
+    <div id="specialOfferStores">
+
+        <h2>🏬 اختر المتجر</h2>
+
+        <div class="special-store-card" onclick="openSpecialStore('othaim')">
+            <h3>العثيم</h3>
+            <p>استكشف عروض وفروع العثيم</p>
+        </div>
+
+        <div class="special-store-card" onclick="openSpecialStore('panda')">
+            <h3>بنده</h3>
+            <p>استكشف عروض وفروع بنده</p>
+        </div>
+
+    </div>
+
+    <!-- صفحة المتجر -->
+    <div id="specialOfferStoreDetails" style="display: none;">
+
+        <button onclick="backToSpecialStores()">← العودة للمتاجر</button>
+
+        <h2 id="specialOfferStoreName"></h2>
+
+        <h3>🏬 فروع المتجر</h3>
+
+        <div id="specialOfferBranchList"></div>
+
+        <h3>🔍 ابحث عن منتج</h3>
+
+        <input
+            type="text"
+            id="specialOfferSearch"
+            placeholder="اكتب اسم المنتج..."
+        >
+
+        <div id="specialOfferResults"></div>
+
+    </div>
+
+</section>
+<section id="storePage" style="display: none;">
+
+    <button id="backBtn">← العودة للمتاجر</button>
+
+    <div class="store-header">
+        <h1 id="storeName">بنده</h1>
+        <p>اختر الفرع وشاهد عروضه وأسعاره</p>
+    </div>
+
+    <div class="store-content">
+
+        <h2>📍 أقرب فرع إليك</h2>
+
+        <div id="storeNearestBranch">
+            <p>سيتم تحديد أقرب فرع إليك.</p>
+        </div>
+
+        <h2>🏬 فروع المتجر</h2>
+
+        <p>الفروع مرتبة من الأرخص إلى الأعلى سعرًا.</p>
+
+        <div id="storeBranches">
+            <p>سيتم عرض فروع المتجر هنا.</p>
+        </div>
+
+        <div id="selectedBranchPage" style="display: none;">
+
+            <button id="backToBranches">← العودة للفروع</button>
+
+            <h2 id="selectedBranchName"></h2>
+
+            <p id="selectedBranchDistrict"></p>
+
+            <h2>🔥 عروض هذا الفرع</h2>
+
+            <div id="storeOffers">
+    <p>ستظهر عروض الفرع هنا.</p>
+</div>
+
+<h2>📊 مقارنة أسعار المنتجات بين الفروع</h2>
+
+<div id="branchPriceComparison">
+    <p>ستظهر مقارنة الأسعار هنا.</p>
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="favoritesPage" style="display: none;">
+<button id="backFromFavorites">← العودة للرئيسية</button>
+    <h2>❤️ عروضك المفضلة</h2>
+
+    <div id="favoriteOffersList">
+        <p>لم تضف أي عروض للمفضلة حتى الآن.</p>
+    </div>
+
+</section>
+	<nav class="bottom-nav">
+    <span>🏠 الرئيسية</span>
+    <span>🔎 البحث</span>
+    <span>🏪 المتاجر</span>
+    <span id="specialOfferBtn" style="cursor: pointer;">⭐ Special Offer</span>
+    <span id="favoritesBtn" style="cursor: pointer;">❤️ المفضلة</span>
+    <span>👤 حسابي</span>
+</nav>
+	<script src="script.js"></script>
+</body>
+</html>
