@@ -901,7 +901,10 @@ function openSpecialStore(store) {
 
     }).join("");
 
-    displaySpecialOfferProducts(branches);
+    displaySpecialOfferProducts([
+    ...pandaBranches,
+    ...othaimBranches
+]);
 }
 
 
@@ -1000,20 +1003,31 @@ function displaySpecialOfferProducts(branches) {
 
 // البحث عن منتج داخل Special Offer
 
+
+
+// البحث في مقارنة أسعار Special Offer
+
 document.getElementById("specialOfferSearch").addEventListener("input", function() {
 
     const search = this.value.trim().toLowerCase();
+    console.log("البحث يعمل:", search);
+    const results = document.getElementById("specialOfferResults");
 
-    document.querySelectorAll("#specialOfferResults .panda-branch-card").forEach(function(card) {
+    const cards = results.querySelectorAll(".special-product-card");
 
-        card.style.display =
-            card.querySelector("h3").textContent.toLowerCase().includes(search)
-            ? "block"
-            : "none";
+    cards.forEach(function(card) {
+
+        const productName = card.querySelector("h3").textContent.toLowerCase();
+
+        card.style.display = productName.includes(search) ? "" : "none";
 
     });
 
 });
+
+
+    
+
 
 
 // زر Special Offer
@@ -1229,7 +1243,7 @@ function backToSpecialOfferBranches() {
 
     results.innerHTML = "";
 
-    displaySpecialOfferProducts(specialOfferCurrentBranches);
+    displaySpecialOfferProducts(branches);
 }
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
