@@ -71,7 +71,7 @@ section {
 h2 {
     font-size: 21px;
     margin-bottom: 14px;
-    color: var(--black);
+    color: var(--gold);
 }
 
 /* BUTTONS */
@@ -119,6 +119,7 @@ textarea:focus {
 
 .store-card {
     background: var(--white);
+    color: #111111;
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 16px;
@@ -136,6 +137,7 @@ textarea:focus {
 
 .offer-card {
     background: var(--white);
+    color: #111111;
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 15px;
@@ -157,6 +159,7 @@ textarea:focus {
 
 .special-product-card {
     background: var(--white);
+    color: var(--black);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 15px;
@@ -301,4 +304,10 @@ footer {
     body {
         padding-bottom: 75px;
     }
+}
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
 }

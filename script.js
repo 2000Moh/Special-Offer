@@ -1243,7 +1243,7 @@ function backToSpecialOfferBranches() {
 
     results.innerHTML = "";
 
-    displaySpecialOfferProducts(branches);
+    displaySpecialOfferProducts(specialOfferCurrentBranches);
 }
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
